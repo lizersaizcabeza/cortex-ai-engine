@@ -2,10 +2,10 @@
 
 ## System Context
 You are working on **cortex-ai-engine** (AI & Scenario Engine) in the Cortex Bank system.
-For the complete system architecture, communication matrix, Kafka topics, and global development rules, you MUST read the `AGENTS.md` file located in the central [cortex-bank-context](https://github.com/lizersca/cortex-bank-context) repository. Always apply those global rules in addition to the local ones below.
+Read the central [Cortex Bank README](https://github.com/lizersaizcabeza/cortex-bank-context#cortex-bank) for system architecture and [AGENTS.md](https://github.com/lizersaizcabeza/cortex-bank-context/blob/main/AGENTS.md) for cross-repository agent rules. These remote files are not automatically loaded, so follow the critical local constraints below even when they are unavailable.
 
 ## Local Rules (Specific to this repository)
-- Use Spring AI for scenario generation from natural language and incident analysis.
-- NEVER modify balances, accounts, or execute banking operations directly. You must request operations via REST to the `bank-demo` service.
-- Consume `ai.analysis.requests` from Kafka and publish results to `ai.analysis.results`.
-- The context window for local models (Ollama) is limited. Design prompts with a strict `contextBudget`.
+- Use Spring AI for natural-language scenario generation and incident analysis; Observability detection remains deterministic and belongs to `cortex-sentinel`.
+- Never modify balances or accounts, or execute banking operations directly. Request payment and transfer operations through `bank-demo`'s REST API.
+- Consume `ai.analysis.requests` and publish analysis results to `ai.analysis.results`; ensure results cannot trigger another analysis request.
+- Enforce a strict `contextBudget` for local Ollama prompts.
